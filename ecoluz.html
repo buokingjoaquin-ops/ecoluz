@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoLuz — Energía Solar Inteligente</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap');
+
+  :root {
+    --sol: #E8A020;
+    --sol-light: #F5C55A;
+    --verde: #1A3D2B;
+    --verde-medio: #2D6A4F;
+    --verde-claro: #52B788;
+    --blanco: #F8F5EE;
+    --gris: #C8C5BC;
+    --texto: #1C1C1A;
+    --acento: #D4621A;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--blanco);
+    color: var(--texto);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(248,245,238,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(26,61,43,0.08);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 900;
+    color: var(--verde);
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .nav-logo span { color: var(--sol); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--verde);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--sol); }
+  .nav-cta {
+    background: var(--verde); color: var(--blanco) !important;
+    padding: 0.6rem 1.4rem; border-radius: 2px;
+  }
+  .nav-cta:hover { background: var(--verde-medio); color: var(--blanco) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    overflow: hidden;
+  }
+  .hero-left {
+    background: var(--verde);
+    padding: 8rem 4rem 6rem;
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .hero-left::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(232,160,32,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.18em;
+    color: var(--sol); text-transform: uppercase; margin-bottom: 2rem;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 900; line-height: 1.05;
+    color: var(--blanco); margin-bottom: 1.8rem;
+  }
+  .hero-title em { color: var(--sol); font-style: normal; }
+  .hero-sub {
+    font-size: 1rem; line-height: 1.7;
+    color: rgba(248,245,238,0.75); max-width: 420px; margin-bottom: 3rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--sol); color: var(--verde);
+    padding: 1rem 2rem; font-weight: 700; font-size: 0.9rem;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    border: none; cursor: pointer; text-decoration: none;
+    border-radius: 2px; transition: all 0.2s; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--sol-light); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1.5px solid rgba(248,245,238,0.4); color: var(--blanco);
+    padding: 1rem 2rem; font-weight: 500; font-size: 0.9rem;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    background: transparent; cursor: pointer; text-decoration: none;
+    border-radius: 2px; transition: all 0.2s; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--blanco); background: rgba(255,255,255,0.06); }
+
+  .hero-right {
+    background: #EEE9DF;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .solar-visual {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .sun-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(232,160,32,0.2);
+    animation: pulse 4s ease-in-out infinite;
+  }
+  .sun-ring:nth-child(1) { width: 200px; height: 200px; animation-delay: 0s; }
+  .sun-ring:nth-child(2) { width: 320px; height: 320px; animation-delay: 0.8s; }
+  .sun-ring:nth-child(3) { width: 460px; height: 460px; animation-delay: 1.6s; }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.4; }
+    50% { transform: scale(1.05); opacity: 0.8; }
+  }
+  .sun-core {
+    width: 120px; height: 120px; border-radius: 50%;
+    background: radial-gradient(circle, var(--sol-light), var(--sol));
+    box-shadow: 0 0 60px rgba(232,160,32,0.5);
+    z-index: 1; position: relative;
+  }
+  .stat-bubble {
+    position: absolute; background: var(--verde); color: var(--blanco);
+    border-radius: 4px; padding: 1rem 1.4rem;
+    font-family: 'Space Mono', monospace;
+  }
+  .stat-bubble .num {
+    font-size: 1.8rem; font-weight: 700; color: var(--sol); display: block;
+  }
+  .stat-bubble .label { font-size: 0.7rem; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.1em; }
+  .stat-bubble:nth-of-type(1) { top: 18%; left: 8%; }
+  .stat-bubble:nth-of-type(2) { bottom: 22%; right: 6%; }
+  .stat-bubble:nth-of-type(3) { top: 55%; left: 5%; }
+
+  /* TICKER */
+  .ticker {
+    background: var(--sol); color: var(--verde);
+    padding: 0.75rem 0; overflow: hidden; white-space: nowrap;
+  }
+  .ticker-inner {
+    display: inline-flex; gap: 4rem;
+    animation: scroll 25s linear infinite;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* PROBLEM */
+  .section { padding: 7rem 4rem; }
+  .section-label {
+    font-family: 'Space Mono', monospace; font-size: 0.68rem;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--verde-claro); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--verde-claro); opacity: 0.3; max-width: 60px; }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 900;
+    color: var(--verde); line-height: 1.1; margin-bottom: 1.5rem;
+  }
+
+  .problem-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0; margin-top: 5rem;
+  }
+  .problem-card {
+    padding: 3.5rem; border: 1px solid rgba(26,61,43,0.1);
+    position: relative; transition: background 0.3s;
+  }
+  .problem-card:hover { background: rgba(26,61,43,0.02); }
+  .problem-icon {
+    font-size: 2.4rem; margin-bottom: 1.5rem; display: block;
+  }
+  .problem-card h3 {
+    font-family: 'Playfair Display', serif; font-size: 1.3rem;
+    font-weight: 700; color: var(--verde); margin-bottom: 0.8rem;
+  }
+  .problem-card p { font-size: 0.92rem; line-height: 1.7; color: #5a5a55; }
+
+  /* BENEFITS */
+  .benefits { background: var(--verde); color: var(--blanco); }
+  .benefits .section-label { color: var(--sol); }
+  .benefits .section-label::after { background: var(--sol); }
+  .benefits .section-title { color: var(--blanco); }
+  .benefits-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px; margin-top: 4rem; background: rgba(255,255,255,0.06);
+  }
+  .benefit-item {
+    padding: 3rem 2.5rem; background: var(--verde);
+    transition: background 0.3s;
+  }
+  .benefit-item:hover { background: rgba(255,255,255,0.04); }
+  .benefit-num {
+    font-family: 'Space Mono', monospace; font-size: 2.8rem;
+    font-weight: 700; color: var(--sol); line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .benefit-unit { font-size: 1rem; color: var(--sol-light); }
+  .benefit-item h4 {
+    font-family: 'Playfair Display', serif; font-size: 1.1rem;
+    color: var(--blanco); margin: 1rem 0 0.6rem;
+  }
+  .benefit-item p { font-size: 0.88rem; line-height: 1.6; color: rgba(248,245,238,0.65); }
+
+  /* HOW IT WORKS */
+  .how { background: var(--blanco); }
+  .how-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 6rem; align-items: start; margin-top: 4rem; }
+  .steps { display: flex; flex-direction: column; gap: 0; }
+  .step {
+    display: flex; gap: 2rem; padding: 2.5rem 0;
+    border-bottom: 1px solid rgba(26,61,43,0.08);
+    cursor: pointer; transition: all 0.2s;
+  }
+  .step:hover .step-icon { background: var(--verde); color: var(--sol); }
+  .step-icon {
+    width: 52px; height: 52px; flex-shrink: 0;
+    background: #EEE9DF; display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; border-radius: 2px; transition: all 0.2s;
+  }
+  .step-content h4 {
+    font-family: 'Playfair Display', serif; font-size: 1.1rem;
+    font-weight: 700; color: var(--verde); margin-bottom: 0.4rem;
+  }
+  .step-content p { font-size: 0.88rem; line-height: 1.6; color: #5a5a55; }
+  .how-visual {
+    background: var(--verde); border-radius: 4px; padding: 4rem 3rem;
+    position: sticky; top: 120px;
+  }
+  .how-visual h3 {
+    font-family: 'Playfair Display', serif; font-size: 1.6rem;
+    color: var(--blanco); margin-bottom: 2rem;
+  }
+  .saving-bar { margin-bottom: 1.5rem; }
+  .saving-bar-label {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 0.5rem;
+  }
+  .saving-bar-label span { font-size: 0.8rem; color: rgba(248,245,238,0.7); }
+  .saving-bar-label strong { font-family: 'Space Mono', monospace; color: var(--sol); }
+  .bar-track { height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--verde-claro); border-radius: 3px; transition: width 1.5s ease; }
+
+  /* AUDIENCE */
+  .audience { background: #EEE9DF; }
+  .persona-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; margin-top: 4rem; }
+  .persona-card {
+    background: var(--blanco); padding: 2.5rem; border-radius: 4px;
+    border-top: 3px solid var(--sol);
+  }
+  .persona-avatar {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--verde); display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 1.4rem;
+  }
+  .persona-card h4 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--verde); margin-bottom: 0.3rem; }
+  .persona-tag {
+    display: inline-block; background: rgba(26,61,43,0.08);
+    color: var(--verde-medio); font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 0.25rem 0.6rem; border-radius: 2px; margin-bottom: 1rem;
+  }
+  .persona-card p { font-size: 0.86rem; line-height: 1.65; color: #5a5a55; }
+  .persona-detail { margin-top: 1.2rem; padding-top: 1.2rem; border-top: 1px solid rgba(26,61,43,0.08); }
+  .persona-detail li {
+    font-size: 0.82rem; color: var(--verde); list-style: none;
+    padding: 0.25rem 0; padding-left: 1rem; position: relative;
+  }
+  .persona-detail li::before { content: '→'; position: absolute; left: 0; color: var(--sol); }
+
+  /* REGIONS */
+  .regions { background: var(--blanco); }
+  .regions-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; margin-top: 4rem; }
+  .region-item {
+    border: 1px solid rgba(26,61,43,0.12); padding: 1.8rem;
+    text-align: center; border-radius: 4px; transition: all 0.2s;
+  }
+  .region-item:hover { border-color: var(--sol); background: rgba(232,160,32,0.04); }
+  .region-item .region-icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+  .region-item h5 { font-family: 'Space Mono', monospace; font-size: 0.8rem; color: var(--verde); letter-spacing: 0.06em; }
+  .region-item span { font-size: 0.75rem; color: var(--gris); }
+
+  /* OBJECTIVES */
+  .objectives { background: var(--verde-medio); color: var(--blanco); }
+  .objectives .section-label { color: var(--sol); }
+  .objectives .section-label::after { background: var(--sol); }
+  .objectives .section-title { color: var(--blanco); }
+  .obj-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 2rem; margin-top: 4rem; }
+  .obj-card {
+    background: rgba(255,255,255,0.07); padding: 2.5rem;
+    border-left: 3px solid var(--sol); border-radius: 0 4px 4px 0;
+  }
+  .obj-card h4 {
+    font-family: 'Space Mono', monospace; font-size: 0.72rem;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--sol); margin-bottom: 0.8rem;
+  }
+  .obj-card p { font-size: 0.9rem; line-height: 1.65; color: rgba(248,245,238,0.8); }
+  .obj-metric {
+    margin-top: 1.2rem; display: flex; align-items: baseline; gap: 0.4rem;
+  }
+  .obj-metric strong { font-family: 'Space Mono', monospace; font-size: 1.8rem; color: var(--sol-light); }
+  .obj-metric span { font-size: 0.8rem; color: rgba(248,245,238,0.55); }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--blanco); }
+  .testi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; margin-top: 4rem; }
+  .testi-card {
+    padding: 2.5rem; background: var(--blanco);
+    border: 1px solid rgba(26,61,43,0.1); border-radius: 4px;
+  }
+  .testi-quote { font-size: 2rem; color: var(--sol); font-family: 'Playfair Display', serif; line-height: 1; margin-bottom: 1rem; }
+  .testi-card blockquote { font-size: 0.92rem; line-height: 1.7; color: var(--texto); margin-bottom: 1.5rem; font-style: italic; }
+  .testi-author { display: flex; gap: 0.8rem; align-items: center; }
+  .testi-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--verde); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; }
+  .testi-author-info strong { font-size: 0.88rem; color: var(--verde); display: block; }
+  .testi-author-info span { font-size: 0.78rem; color: var(--gris); }
+
+  /* CTA FINAL */
+  .cta-final {
+    background: var(--texto); padding: 8rem 4rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+  }
+  .cta-final-left h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem); font-weight: 900;
+    color: var(--blanco); line-height: 1.1; margin-bottom: 1.5rem;
+  }
+  .cta-final-left h2 em { color: var(--sol); font-style: normal; }
+  .cta-final-left p { font-size: 0.95rem; line-height: 1.7; color: rgba(248,245,238,0.65); }
+  .cta-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .cta-form input, .cta-form select {
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+    color: var(--blanco); padding: 0.9rem 1.2rem; font-size: 0.9rem;
+    font-family: 'Inter', sans-serif; border-radius: 2px; outline: none;
+    transition: border-color 0.2s; width: 100%;
+  }
+  .cta-form input::placeholder { color: rgba(255,255,255,0.35); }
+  .cta-form input:focus, .cta-form select:focus { border-color: var(--sol); }
+  .cta-form select option { background: var(--texto); }
+  .btn-sol {
+    background: var(--sol); color: var(--verde); padding: 1.1rem;
+    font-weight: 700; font-size: 0.95rem; letter-spacing: 0.05em;
+    text-transform: uppercase; border: none; cursor: pointer;
+    border-radius: 2px; transition: all 0.2s; margin-top: 0.5rem;
+    width: 100%;
+  }
+  .btn-sol:hover { background: var(--sol-light); transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    background: var(--verde); padding: 4rem;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900;
+    color: var(--blanco); margin-bottom: 1rem;
+  }
+  .footer-logo span { color: var(--sol); }
+  footer p { font-size: 0.84rem; line-height: 1.7; color: rgba(248,245,238,0.55); }
+  .footer-col h5 {
+    font-family: 'Space Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--sol); margin-bottom: 1.2rem;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.6rem; }
+  .footer-col ul a { font-size: 0.84rem; color: rgba(248,245,238,0.6); text-decoration: none; transition: color 0.2s; }
+  .footer-col ul a:hover { color: var(--blanco); }
+  .footer-bottom {
+    background: rgba(0,0,0,0.2); padding: 1.4rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-bottom span { font-size: 0.78rem; color: rgba(248,245,238,0.4); }
+
+  /* MEDIA */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 50vh; }
+    .section { padding: 5rem 1.5rem; }
+    .problem-grid, .benefits-grid, .how-layout, .persona-cards, .obj-grid, .testi-grid, .regions-grid, .cta-final, footer { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-left { padding: 5rem 1.5rem 4rem; }
+    .cta-final { padding: 5rem 1.5rem; }
+    footer { padding: 3rem 1.5rem; }
+    .footer-bottom { padding: 1.2rem 1.5rem; flex-direction: column; gap: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Eco<span>Luz</span></div>
+  <ul class="nav-links">
+    <li><a href="#beneficios">Beneficios</a></li>
+    <li><a href="#como">Cómo funciona</a></li>
+    <li><a href="#audiencia">Para ti</a></li>
+    <li><a href="#contacto" class="nav-cta">Cotiza gratis</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">↑ Energía solar · Ahorro real · Desde la IV a la RM</p>
+    <h1 class="hero-title">Tu boleta eléctrica, reducida hasta un <em>70%</em></h1>
+    <p class="hero-sub">EcoLuz instala paneles solares eficientes para propietarios que eligen invertir con inteligencia. Retorno real. Impacto medioambiental real.</p>
+    <div class="hero-actions">
+      <a href="#contacto" class="btn-primary">Solicitar cotización</a>
+      <a href="#como" class="btn-outline">Ver cómo funciona</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="solar-visual">
+      <div class="sun-ring"></div>
+      <div class="sun-ring"></div>
+      <div class="sun-ring"></div>
+    </div>
+    <div class="stat-bubble">
+      <span class="num">70%</span>
+      <span class="label">Ahorro boleta</span>
+    </div>
+    <div class="stat-bubble">
+      <span class="num">25 años</span>
+      <span class="label">Vida útil</span>
+    </div>
+    <div class="stat-bubble">
+      <span class="num">65%</span>
+      <span class="label">No conocen el ahorro real*</span>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>☀ Inversión inteligente</span>
+    <span>→ Ahorro en tu boleta</span>
+    <span>☀ Compromiso medioambiental</span>
+    <span>→ Desde la IV a la RM</span>
+    <span>☀ Energía solar eficiente</span>
+    <span>→ NSE C1-AB</span>
+    <span>☀ EcoLuz — Tu energía, tu decisión</span>
+    <span>→ Retorno en 5 a 7 años</span>
+    <span>☀ Inversión inteligente</span>
+    <span>→ Ahorro en tu boleta</span>
+    <span>☀ Compromiso medioambiental</span>
+    <span>→ Desde la IV a la RM</span>
+    <span>☀ Energía solar eficiente</span>
+    <span>→ NSE C1-AB</span>
+    <span>☀ EcoLuz — Tu energía, tu decisión</span>
+    <span>→ Retorno en 5 a 7 años</span>
+  </div>
+</div>
+
+<!-- PROBLEMA -->
+<section class="section">
+  <div class="section-label">El problema</div>
+  <h2 class="section-title">¿Por qué seguir<br>pagando de más?</h2>
+  <div class="problem-grid">
+    <div class="problem-card">
+      <span class="problem-icon">⚡</span>
+      <h3>Boletas que no paran de subir</h3>
+      <p>Las tarifas eléctricas en Chile han aumentado sostenidamente. Sin una alternativa propia, esa tendencia continuará golpeando tu bolsillo cada mes.</p>
+    </div>
+    <div class="problem-card" style="background:#EEE9DF;">
+      <span class="problem-icon">🌍</span>
+      <h3>Huella de carbono innecesaria</h3>
+      <p>El consumo de energía convencional genera emisiones evitables. Cada hogar que migra a solar contribuye directamente a un futuro más limpio para Chile.</p>
+    </div>
+    <div class="problem-card" style="background:#EEE9DF;">
+      <span class="problem-icon">🔍</span>
+      <h3>Desconfianza por falta de información</h3>
+      <p>La industria solar chilena carece de actores que comuniquen con transparencia. EcoLuz nace para cambiar eso con datos reales y asesoría personalizada.</p>
+    </div>
+    <div class="problem-card">
+      <span class="problem-icon">📊</span>
+      <h3>Inversión que pocos conocen</h3>
+      <p>Los paneles solares tienen retorno de inversión en 5 a 7 años, con vida útil de 25 años. Es una de las mejores inversiones para una propiedad sobre 3.000 UF.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="section benefits" id="beneficios">
+  <div class="section-label">Por qué EcoLuz</div>
+  <h2 class="section-title">Tres razones que<br>cambian tu ecuación</h2>
+  <div class="benefits-grid">
+    <div class="benefit-item">
+      <div class="benefit-num">70<span class="benefit-unit">%</span></div>
+      <h4>Ahorro en tu boleta</h4>
+      <p>Nuestros paneles de alta eficiencia reducen hasta un 70% el consumo de red eléctrica, generando ahorro real desde el primer mes de operación.</p>
+    </div>
+    <div class="benefit-item">
+      <div class="benefit-num">+25<span class="benefit-unit"> años</span></div>
+      <h4>Vida útil garantizada</h4>
+      <p>Instalamos tecnología certificada internacionalmente con garantía extendida. Tu inversión trabaja por ti durante décadas, no meses.</p>
+    </div>
+    <div class="benefit-item">
+      <div class="benefit-num">0<span class="benefit-unit"> CO₂</span></div>
+      <h4>Energía 100% limpia</h4>
+      <p>Cada kWh solar que generas evita emisiones de carbono. Tu hogar se convierte en parte activa de la transición energética de Chile.</p>
+    </div>
+    <div class="benefit-item">
+      <div class="benefit-num">5–7<span class="benefit-unit"> años</span></div>
+      <h4>Retorno de inversión</h4>
+      <p>Propiedades sobre 3.000 UF recuperan su inversión en un plazo promedio de 5 a 7 años. El resto, ganancia pura durante dos décadas.</p>
+    </div>
+    <div class="benefit-item">
+      <div class="benefit-num">+30<span class="benefit-unit">%</span></div>
+      <h4>Valorización del inmueble</h4>
+      <p>Estudios del mercado inmobiliario chileno indican que los paneles solares aumentan el valor de reventa de una propiedad significativamente.</p>
+    </div>
+    <div class="benefit-item">
+      <div class="benefit-num">48h<span class="benefit-unit"></span></div>
+      <h4>Cotización en 48 horas</h4>
+      <p>Te entregamos un informe personalizado con proyección de ahorro, costo del sistema y retorno esperado en menos de 48 horas hábiles.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section how" id="como">
+  <div class="section-label">El proceso</div>
+  <h2 class="section-title">De la consulta<br>a la generación propia</h2>
+  <div class="how-layout">
+    <div class="steps">
+      <div class="step">
+        <div class="step-icon">📋</div>
+        <div class="step-content">
+          <h4>Diagnóstico energético gratuito</h4>
+          <p>Analizamos tu consumo actual, la orientación de tu techo y las horas de sol en tu ubicación para determinar el sistema ideal.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-icon">📐</div>
+        <div class="step-content">
+          <h4>Diseño personalizado del sistema</h4>
+          <p>Nuestros ingenieros diseñan una solución a la medida de tu propiedad y objetivos de ahorro. Sin fórmulas genéricas.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-icon">🔧</div>
+        <div class="step-content">
+          <h4>Instalación certificada</h4>
+          <p>Equipo técnico certificado instala tu sistema en 1 a 2 días. Coordinamos con la distribuidora eléctrica para la conexión a red.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-icon">📈</div>
+        <div class="step-content">
+          <h4>Monitoreo y soporte continuo</h4>
+          <p>Accede a tu generación en tiempo real desde la app. Estamos disponibles para cualquier consulta post-instalación.</p>
+        </div>
+      </div>
+    </div>
+    <div class="how-visual">
+      <h3>¿Cuánto podrías ahorrar?</h3>
+      <div class="saving-bar">
+        <div class="saving-bar-label"><span>Boleta mensual actual</span><strong>$120.000</strong></div>
+        <div class="bar-track"><div class="bar-fill" style="width:100%; background: rgba(255,255,255,0.25);"></div></div>
+      </div>
+      <div class="saving-bar">
+        <div class="saving-bar-label"><span>Con EcoLuz instalado</span><strong>$36.000</strong></div>
+        <div class="bar-track"><div class="bar-fill" style="width:30%; background: var(--verde-claro);"></div></div>
+      </div>
+      <div class="saving-bar">
+        <div class="saving-bar-label"><span>Ahorro mensual estimado</span><strong>$84.000</strong></div>
+        <div class="bar-track"><div class="bar-fill" style="width:70%; background: var(--sol);"></div></div>
+      </div>
+      <div style="margin-top:2.5rem; padding-top:2rem; border-top:1px solid rgba(255,255,255,0.12);">
+        <p style="font-size:0.78rem; color:rgba(248,245,238,0.45); line-height:1.6;">*Estimación basada en consumo promedio. El diagnóstico personalizado puede variar estos valores según tu ubicación y consumo real.</p>
+      </div>
+      <a href="#contacto" class="btn-primary" style="display:block; text-align:center; margin-top:2rem;">Calcular mi ahorro real</a>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIENCIA / PERSONAS -->
+<section class="section audience" id="audiencia">
+  <div class="section-label">Nuestro perfil de cliente</div>
+  <h2 class="section-title">Diseñado para<br>propietarios que deciden</h2>
+  <p style="max-width:540px; line-height:1.7; color:#5a5a55; font-size:0.95rem; margin-bottom:0;">NSE C1-AB · Propiedades sobre 3.000 UF · IV Región a Región Metropolitana</p>
+  <div class="persona-cards">
+    <div class="persona-card">
+      <div class="persona-avatar">🏡</div>
+      <h4>Rodrigo, 48 años</h4>
+      <div class="persona-tag">Propietario consolidado</div>
+      <p>Ingeniero comercial, dos propiedades, busca optimizar costos fijos del hogar. Lee La Tercera, valora los datos y toma decisiones basadas en ROI.</p>
+      <ul class="persona-detail">
+        <li>Motivación: ahorro en boleta a largo plazo</li>
+        <li>Preocupación: confiabilidad del proveedor</li>
+        <li>Canal: LinkedIn, newsletters financieros</li>
+      </ul>
+    </div>
+    <div class="persona-card">
+      <div class="persona-avatar">🌱</div>
+      <h4>Valentina, 39 años</h4>
+      <div class="persona-tag">Conciencia ambiental</div>
+      <p>Arquitecta, casa propia en La Dehesa, comprometida con la sustentabilidad. Investiga marcas antes de comprar. Influenciadora en su círculo social.</p>
+      <ul class="persona-detail">
+        <li>Motivación: reducir huella de carbono</li>
+        <li>Preocupación: calidad de la tecnología</li>
+        <li>Canal: Instagram, revistas de diseño</li>
+      </ul>
+    </div>
+    <div class="persona-card">
+      <div class="persona-avatar">💼</div>
+      <h4>Marcelo, 55 años</h4>
+      <div class="persona-tag">Inversionista inmobiliario</div>
+      <p>Empresario con cartera de propiedades en arriendo. Evalúa los paneles solares como valorización de activos y diferenciación frente a la competencia.</p>
+      <ul class="persona-detail">
+        <li>Motivación: valorizar su patrimonio</li>
+        <li>Preocupación: periodo de retorno</li>
+        <li>Canal: El Mercurio, redes gremiales</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- REGIONES -->
+<section class="section regions">
+  <div class="section-label">Cobertura</div>
+  <h2 class="section-title">Instalamos donde<br>vives, de norte a sur</h2>
+  <div class="regions-grid">
+    <div class="region-item">
+      <div class="region-icon">☀️</div>
+      <h5>IV Región</h5>
+      <span>Coquimbo · La Serena</span>
+    </div>
+    <div class="region-item">
+      <div class="region-icon">🏔️</div>
+      <h5>V Región</h5>
+      <span>Valparaíso · Viña del Mar</span>
+    </div>
+    <div class="region-item">
+      <div class="region-icon">🌆</div>
+      <h5>VI Región</h5>
+      <span>O'Higgins · Rancagua</span>
+    </div>
+    <div class="region-item">
+      <div class="region-icon">🏙️</div>
+      <h5>RM</h5>
+      <span>Santiago y comunas</span>
+    </div>
+  </div>
+</section>
+
+<!-- OBJETIVOS DEL PLAN -->
+<section class="section objectives">
+  <div class="section-label">Plan estratégico 2025</div>
+  <h2 class="section-title">Metas medibles,<br>resultados reales</h2>
+  <div class="obj-grid">
+    <div class="obj-card">
+      <h4>Objetivo General</h4>
+      <p>Aumentar el alcance de la marca EcoLuz dentro de su audiencia objetivo (propietarios NSE C1-AB, IV a RM) en 12 meses.</p>
+      <div class="obj-metric"><strong>+30%</strong><span>de alcance en 12 meses</span></div>
+    </div>
+    <div class="obj-card">
+      <h4>Conocimiento de marca</h4>
+      <p>Aumentar el conocimiento del producto en la audiencia objetivo mediante comunicación clara y educativa sobre beneficios económicos y medioambientales.</p>
+      <div class="obj-metric"><strong>12</strong><span>meses de campaña sostenida</span></div>
+    </div>
+    <div class="obj-card">
+      <h4>Interacción en redes sociales</h4>
+      <p>Generar contenido que impulse visualizaciones y comentarios relacionados con la marca EcoLuz en plataformas digitales clave.</p>
+      <div class="obj-metric"><strong>+10%</strong><span>visualizaciones · +5% comentarios en 6 meses</span></div>
+    </div>
+    <div class="obj-card">
+      <h4>Medición SMART</h4>
+      <p>Evaluado mediante Meta Business y Google Analytics, comparando datos al inicio y al término del plan. Sustentado en la brecha de conocimiento del 65% identificada en la Encuesta Criterio 2024.</p>
+      <div class="obj-metric"><strong>65%</strong><span>brecha de conocimiento a reducir</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testimonials">
+  <div class="section-label">Testimonios</div>
+  <h2 class="section-title">Lo que dicen<br>nuestros clientes</h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <blockquote>Dudé mucho antes de dar el paso. EcoLuz me mostró los números con transparencia y tomé la decisión en una semana. Mi boleta bajó de $180.000 a $52.000 al cuarto mes.</blockquote>
+      <div class="testi-author">
+        <div class="testi-avatar">🏡</div>
+        <div class="testi-author-info">
+          <strong>R. Contreras</strong>
+          <span>Las Condes · 2024</span>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <blockquote>Como arquitecta, me importaba tanto la estética como la eficiencia. EcoLuz integró los paneles de forma impecable y el rendimiento superó las proyecciones iniciales.</blockquote>
+      <div class="testi-author">
+        <div class="testi-avatar">🌱</div>
+        <div class="testi-author-info">
+          <strong>V. Morales</strong>
+          <span>Providencia · 2024</span>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <blockquote>Tengo tres propiedades con EcoLuz instalado. El retorno en arriendo ha mejorado y los arrendatarios valoran enormemente la autonomía energética. Inversión recomendada.</blockquote>
+      <div class="testi-author">
+        <div class="testi-avatar">💼</div>
+        <div class="testi-author-info">
+          <strong>M. Pizarro</strong>
+          <span>Vitacura · 2023–2024</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final" id="contacto">
+  <div class="cta-final-left">
+    <h2>Da el primer paso hacia tu <em>independencia energética</em></h2>
+    <p>Completa el formulario y en menos de 48 horas te entregamos un informe personalizado con proyección de ahorro, costo del sistema y retorno esperado. Sin compromiso.</p>
+    <div style="margin-top:2.5rem; display:flex; flex-direction:column; gap:0.8rem;">
+      <div style="display:flex; gap:1rem; align-items:center;">
+        <span style="color:var(--sol); font-size:1.2rem;">✓</span>
+        <span style="font-size:0.88rem; color:rgba(248,245,238,0.7);">Diagnóstico 100% gratuito</span>
+      </div>
+      <div style="display:flex; gap:1rem; align-items:center;">
+        <span style="color:var(--sol); font-size:1.2rem;">✓</span>
+        <span style="font-size:0.88rem; color:rgba(248,245,238,0.7);">Sin visita técnica obligatoria al inicio</span>
+      </div>
+      <div style="display:flex; gap:1rem; align-items:center;">
+        <span style="color:var(--sol); font-size:1.2rem;">✓</span>
+        <span style="font-size:0.88rem; color:rgba(248,245,238,0.7);">Respuesta en 48 horas hábiles</span>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="cta-form">
+      <div class="form-row">
+        <input type="text" placeholder="Nombre completo">
+        <input type="email" placeholder="Correo electrónico">
+      </div>
+      <div class="form-row">
+        <input type="tel" placeholder="Teléfono">
+        <select>
+          <option value="" disabled selected>Región</option>
+          <option>IV Región – Coquimbo</option>
+          <option>V Región – Valparaíso</option>
+          <option>VI Región – O'Higgins</option>
+          <option>Región Metropolitana</option>
+        </select>
+      </div>
+      <input type="text" placeholder="Valor aproximado de la propiedad (UF)">
+      <input type="text" placeholder="Monto boleta eléctrica mensual ($)">
+      <button class="btn-sol">Quiero mi cotización gratis →</button>
+      <p style="font-size:0.72rem; color:rgba(248,245,238,0.3); line-height:1.5; margin-top:0.5rem;">Al enviar este formulario aceptas que EcoLuz te contacte para entregar tu diagnóstico energético. No compartimos tu información con terceros.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">Eco<span>Luz</span></div>
+    <p>Energía solar eficiente y accesible para propietarios que eligen invertir con inteligencia. Desde la IV Región hasta la Región Metropolitana.</p>
+    <p style="margin-top:1rem; font-size:0.72rem; color:rgba(248,245,238,0.3);">* Encuesta Criterio 2024: 65% de propietarios no conoce el ahorro real de la energía solar.</p>
+  </div>
+  <div class="footer-col">
+    <h5>Producto</h5>
+    <ul>
+      <li><a href="#">Paneles solares</a></li>
+      <li><a href="#">Baterías de almacenamiento</a></li>
+      <li><a href="#">Monitoreo en app</a></li>
+      <li><a href="#">Financiamiento</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h5>Empresa</h5>
+    <ul>
+      <li><a href="#">Nuestra historia</a></li>
+      <li><a href="#">Certificaciones</a></li>
+      <li><a href="#">Blog educativo</a></li>
+      <li><a href="#">Trabaja con nosotros</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h5>Contacto</h5>
+    <ul>
+      <li><a href="#">hola@ecoluz.cl</a></li>
+      <li><a href="#">+56 2 XXXX XXXX</a></li>
+      <li><a href="#">Instagram</a></li>
+      <li><a href="#">LinkedIn</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2025 EcoLuz SpA · Todos los derechos reservados</span>
+  <span>Energía solar para Chile 🇨🇱</span>
+</div>
+
+<script>
+  // Animate bars on scroll
+  const bars = document.querySelectorAll('.bar-fill');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.width = e.target.getAttribute('data-width') || e.target.style.width;
+      }
+    });
+  }, { threshold: 0.5 });
+  bars.forEach(b => observer.observe(b));
+
+  // Step hover highlight
+  document.querySelectorAll('.step').forEach(step => {
+    step.addEventListener('mouseenter', () => step.style.paddingLeft = '0.5rem');
+    step.addEventListener('mouseleave', () => step.style.paddingLeft = '0');
+  });
+</script>
+</body>
+</html>
